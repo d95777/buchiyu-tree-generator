@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>不吃鱼 · 自然图鉴</title><link rel="icon" href="logo_dark.ico"><link rel="stylesheet" href="style.css"></head>
+<body data-season="1">
+<header>
+<div class="brand"><svg class="mark" width="38" height="38" viewBox="218 225 831 813" aria-hidden="true">
+  <defs>
+    <filter id="gold" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 .71  0 0 0 0 .50  0 0 0 0 .21  2.45 0 0 0 -.85"/>
+    </filter>
+    <clipPath id="symbol"><path d="M246 377 360 244 650 235 782 286 789 388 962 388 1038 552 1038 732 813 728 919 842 897 958 770 1020 584 1031 364 1014 231 903 226 710 261 538Z"/></clipPath>
+  </defs>
+  <image href="logo_dark.ico" width="1254" height="1254" filter="url(#gold)" clip-path="url(#symbol)"/>
+</svg><b>不吃鱼</b><span>自然图鉴</span></div>
+<nav id="styles" aria-label="树木风格"><button data-icon="tree">写实</button><button class="active" data-icon="palette">卡通</button></nav>
+<div class="tools"><div class="themes" role="group" aria-label="界面配色"><button id="lightTheme" title="白色界面" aria-pressed="false" data-icon="sun"></button><button id="darkTheme" title="黑色界面" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg></button></div><button id="open" data-icon="open" title="打开参数文件"><span>打开</span></button><input hidden id="file" type="file" accept=".json">
+<button id="save" data-icon="save" title="保存参数"><span>保存</span></button><button id="photo" data-icon="camera" title="保存透明背景图片"></button>
+<button id="export" data-icon="download" class="solid">导出 GLB</button></div>
+</header>
+<main>
+<div class="mountains" aria-hidden="true"><svg id="hills" preserveAspectRatio="none" viewBox="0 0 1600 400"></svg></div>
+<div id="view"></div><canvas id="weather" hidden></canvas>
+<div class="specimen">
+  <div class="number"><span>图鉴</span><b id="serial">01</b><i></i><span>共 08 种</span></div>
+  <div class="identity"><h1 id="title">山门迎客松</h1><button id="fav" data-icon="star" title="收藏此树种"></button><small>松科　/　松属　·　常绿针叶树</small></div>
+  <div class="detail"><svg viewBox="0 0 270 126" id="sketch" aria-hidden="true"></svg></div>
+  <div class="seasonTitle">四季观察<i></i></div>
+  <nav id="seasons">
+    <button><svg viewBox="0 0 44 44"><g fill="#d78d83" stroke="#b86660" stroke-width=".6"><path d="M22 22Q8 9 19 5L22 8 25 5Q36 10 22 22" transform="rotate(0 22 22)"/><path d="M22 22Q8 9 19 5L22 8 25 5Q36 10 22 22" transform="rotate(72 22 22)"/><path d="M22 22Q8 9 19 5L22 8 25 5Q36 10 22 22" transform="rotate(144 22 22)"/><path d="M22 22Q8 9 19 5L22 8 25 5Q36 10 22 22" transform="rotate(216 22 22)"/><path d="M22 22Q8 9 19 5L22 8 25 5Q36 10 22 22" transform="rotate(288 22 22)"/></g><circle cx="22" cy="22" r="4" fill="#ffe39b"/></svg>春</button>
+    <button class="active"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="10" fill="#e9ad3f"/><g stroke="#d79b32" stroke-width="2" stroke-linecap="round"><path d="M22 4v4" transform="rotate(0 22 22)"/><path d="M22 4v4" transform="rotate(30 22 22)"/><path d="M22 4v4" transform="rotate(60 22 22)"/><path d="M22 4v4" transform="rotate(90 22 22)"/><path d="M22 4v4" transform="rotate(120 22 22)"/><path d="M22 4v4" transform="rotate(150 22 22)"/><path d="M22 4v4" transform="rotate(180 22 22)"/><path d="M22 4v4" transform="rotate(210 22 22)"/><path d="M22 4v4" transform="rotate(240 22 22)"/><path d="M22 4v4" transform="rotate(270 22 22)"/><path d="M22 4v4" transform="rotate(300 22 22)"/><path d="M22 4v4" transform="rotate(330 22 22)"/></g></svg>夏</button>
+    <button><svg viewBox="0 0 44 44"><path fill="#c7673d" d="m21 34-12-1 3-3-9-9 5-1-1-7 8 5 1-4 4 3 3-15 4 12 5-3-1 9 10-4-3 8 3 1-13 6 2 3z"/><path d="m19 41 5-27m-2 14 11-6m-11 5-9-5" stroke="#8d482a" stroke-width="1.4" fill="none"/></svg>秋</button>
+    <button><svg viewBox="0 0 44 44"><g fill="none" stroke="#759daa" stroke-width="2.2" stroke-linecap="round"><path d="M22 22V4m-5 4 5 5 5-5" transform="rotate(0 22 22)"/><path d="M22 22V4m-5 4 5 5 5-5" transform="rotate(60 22 22)"/><path d="M22 22V4m-5 4 5 5 5-5" transform="rotate(120 22 22)"/><path d="M22 22V4m-5 4 5 5 5-5" transform="rotate(180 22 22)"/><path d="M22 22V4m-5 4 5 5 5-5" transform="rotate(240 22 22)"/><path d="M22 22V4m-5 4 5 5 5-5" transform="rotate(300 22 22)"/></g></svg>冬</button>
+  </nav>
+  <button id="fall" class="active" hidden data-icon="snow">飘雪</button>
+</div>
+<div class="stats"><span><b id="count"></b> 三角面</span><span><b id="cards"></b> 枝片</span><span><b id="meters"></b> 树高</span><b id="quality" hidden></b></div>
+<div class="camera">
+ <button id="rotate" data-icon="spin" title="自动旋转"></button><button id="fit" data-icon="fit" title="完整取景，恢复默认视角"></button><button id="clean" data-icon="focus" title="纯净预览，按 Esc 退出"></button>
+ <button id="viewMenu" title="视图选项"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+ <div class="pop" hidden id="views"><nav id="display"><button data-icon="tree" class="active">成树</button><button data-icon="branch">枝干</button><button data-icon="mesh">线框</button></nav>
+ <select id="pov" aria-label="选择视角"><option>默认视角</option><option>正视图</option><option>侧视图</option><option>俯视图</option><option hidden>自由视角</option></select>
+ <div><button id="grid" data-icon="grid">网格</button><button id="shadow" data-icon="sun">阴影</button></div></div>
+</div>
+<aside id="inspector">
+ <div class="panelHead"><h2>树形调节</h2><div class="rowtools"><button id="undo" title="撤销" data-icon="undo" disabled></button><button id="redo" title="重做" data-icon="redo" disabled></button><button title="收起调节面板" id="foldRight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m8 5 7 7-7 7"/></svg></button></div></div>
+ <div id="sliders"></div>
+ <details id="more"><summary>更多设置</summary><div id="extra"></div><label class="seed">随机种子<input type="number" id="seed" min="0" max="999999" value="1024"></label>
+ <strong>模型精度</strong><nav id="level"><button class="active">高模</button><button>中模</button><button>低模</button></nav></details>
+ <div class="actions"><button id="dice" data-icon="dice">随机变体</button><button data-icon="reset" id="reset" title="恢复预设">重置</button></div>
+</aside>
+<button id="showRight" data-icon="settings">树形调节</button>
+<div id="notice" role="status"></div>
+</main>
+<section id="library">
+ <div class="libTitle"><h2><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3q6-2 12 2 6-4 12-2v17q-6-2-12 2-6-4-12-2zM14 5v17"/><path d="M6 7l4 1m-4 3 4 1m8-4 4-1m-4 5 4-1"/></svg>树种目录</h2>
+ <span id="total" hidden></span><i></i><div class="sub"><div hidden><button id="tiles"></button><button id="list"></button></div></div>
+ <button id="favFilter" data-icon="star" title="只看收藏"></button><label data-icon="search"><input id="search" type="search" placeholder="查找树种" aria-label="查找树种"></label>
+ <button id="foldLeft" title="收起树种目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 9 7 7 7-7"/></svg></button></div>
+ <div id="presets"></div>
+</section>
+<button id="showLeft" data-icon="library">树种目录</button>
+<script src="viewer.js"></script>
+<script>(()=>{
+const q=s=>document.querySelector(s);
+function palette(theme,save=false){
+ document.documentElement.dataset.theme=theme;
+ q('#lightTheme').setAttribute('aria-pressed',String(theme==='light'));
+ q('#darkTheme').setAttribute('aria-pressed',String(theme==='dark'));
+ if(save)try{localStorage.setItem('buchiyuAtlasTheme',theme)}catch{}
+}
+let preferred='dark';
+try{if(localStorage.getItem('buchiyuAtlasTheme')==='light')preferred='light'}catch{}
+palette(preferred);
+q('#lightTheme').onclick=()=>palette('light',true);
+q('#darkTheme').onclick=()=>palette('dark',true);
+const rand=(seed=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296})(864);
+let hills='';
+for(let k=0;k<5;k++){
+ let pts='',jitter=0;
+ for(let x=-4;x<1606;x+=3){
+   const t=x/1600;
+   jitter=.68*jitter+(rand()-.5)*6;
+   const y=92+50*k+Math.sin(t*14+.7*k)*31+Math.cos(t*21+1.9*k)*23+Math.sin(t*53+k)*7+Math.sin(t*99+.5*k)*5+Math.sin(t*3.14)*104+jitter;
+   pts+=x+','+y.toFixed(2)+' ';
+ }
+ hills+='<polygon points="-4,401 '+pts+'1606,401" fill="'+(k<2?'var(--mist)':'var(--land)')+'" opacity="'+(.115+.02*k)+'"/>';
+}
+q('#hills').innerHTML=hills;
+const titles=['山门迎客松','樱花','红枫','云杉','垂柳','白桦','银杏','橡树'];
+function ink(i){
+ let parts='<g fill="none" stroke-linecap="round" stroke-linejoin="round">';
+ const path=(d,w=1,c='#536240',o=1,fill='none')=>parts+='<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'" fill="'+fill+'"/>';
+ const twig=(x,y,u,v,w=2)=>{const d='M'+x+' '+y+' Q'+((x+u)/2)+' '+((y+v)/2+3)+' '+u+' '+v;
+ path(d,w,'#6f5e39');path(d,w*.55,'#c8ac75');path(d,.4,'#685632')};
+ function needles(x,y,a,l,range){
+   parts+='<g transform="translate('+x+' '+y+') rotate('+a+')">';
+   for(let j=0;j<61;j++){
+     const b=(rand()-.5)*range,len=l*(.63+.46*rand()),u=Math.sin(b)*len,v=-Math.cos(b)*len;
+     const shift=(rand()-.5)*13;
+     path('M0 0 Q'+(u*.39+shift)+' '+(v*.56)+' '+u+' '+v,.45+rand()*.81,['#465b3a','#667641','#9d955e','#304a3b'][j%4],.61+rand()*.39)
+   }
+   parts+='</g>'
+ }
+ function cone(x,y,a,z){
+   parts+='<g transform="translate('+x+' '+y+') rotate('+a+') scale('+z+')">';
+   path('M0 0C-22 -3 -21 33 -1 55C17 39 25 -2 0 0Z',1,'#846038',1,'#9a7847');
+   for(let j=6;j>=0;j--){
+     const r=17*Math.sqrt(1-((j-2)/5.3)**2);
+     for(let k=-2;k<=2;k++){
+       const u=k*r*.39,v=j*6+2-Math.abs(k)*1.4,span=r*.255;
+       const d='M'+(u-span)+' '+v+'q'+span+' -6 '+span*2+' 1l-1 4 -4 4 -4 -3Z';
+       path(d,.74,'#72502e',1,['#cbab70','#b08950','#d5b987','#997043'][(j+k+8)%4]);
+       path('M'+(u-2)+' '+(v+1)+'l3 4 m-1 -5 2 3',.53,'#785932');
+     }
+   }
+   parts+='</g>'
+ }
+ if(i===0||i===3){
+   twig(19,94,105,68,4.1);twig(102,68,178,45,2.6);twig(58,85,67,51);twig(112,66,130,36);twig(137,58,175,69);
+   needles(67,51,-17,51,1.91);needles(109,68,-16,55,1.34);needles(131,37,38,51,1.52);needles(177,45,58,64,1.65);needles(174,68,98,53,1.89);needles(49,89,-48,44,1.44);
+   twig(117,65,137,76);cone(133,74,-34,.93);cone(107,70,13,.78)
+ }else{
+   twig(17,103,112,65,3.4);twig(111,65,216,28,2.2);
+   for(let j=0;j<8;j++){
+     const x=51+j*20,y=90-j*7,a=j%2?115:5;
+     const colour=i===2?'#9b5738':i===6?'#947b2e':'#4b653a';
+     parts+='<g transform="translate('+x+' '+y+') rotate('+(a+rand()*24-15)+')">';
+     if(i===1){
+       twig(0,0,0,-21);
+       for(let t=0;t<5;t++){parts+='<g transform="translate(0 -28) rotate('+72*t+')">';path('M0 0Q-20 -22 -4 -22L0 -18L4 -22Q19 -22 0 0',.9,'#ac7568',.96,'#f5dfd9');for(let n=-2;n<=2;n++)path('M0 0L'+n*2+' -14',.58,'#b98b73');parts+='</g>'}
+     }else{
+       const w=i===4?6:16;let d='M0 -5Q-'+2*w+' -22 0 -58Q'+(w*2)+' -25 0 -5';
+       if(i===2)d='M0 -6L-23 -11L-15 -14L-26 -28L-11 -22L-13 -36L-6 -30L0 -57L7 -31L14 -38L11 -23L25 -29L14 -14L25 -12Z';
+       if(i===6)d='M0 -7Q-10 -23 -28 -37Q-15 -54 0 -44Q15 -55 28 -38Q7 -21 0 -7';
+       if(i===7)d='M0 -4Q-21 -9 -11 -14Q-26 -26 -13 -24Q-24 -40 -10 -34Q-13 -48 -6 -44Q0 -62 7 -44Q18 -49 10 -34Q23 -38 13 -23Q24 -25 11 -13Q16 -8 0 -4';
+       path(d,1,colour,.94,['#eee7cf','#d6dab9','#f2d6be','#e3e8cd','#d8ddbf','#e6e8cd','#efe0a4','#dedfc3'][i]);
+       path('M0 0V-'+(i===6?44:49),.85,colour);
+       for(let t=0;t<15;t++)for(const sign of [-1,1]){
+         const dy=t*2.4+7;
+         path(i===6?'M0 -7Q'+(t*sign*.48)+' -26 '+(t*sign*1.83)+' -40':'M0 -'+dy+'l'+(sign*w*.73*Math.sin((dy-3)*.068))+' -7',.44,colour,.81)
+       }
+     }
+     parts+='</g>'
+   }
+ }
+ q('#sketch').innerHTML=parts+'</g>';
+}
+function switchPage(){
+ const idx=titles.indexOf(q('#title').textContent);
+ const current=q('#presets .active');if(current&&!current.hidden&&q('#presets').scrollWidth>q('#presets').clientWidth)current.scrollIntoView({block:'nearest',inline:'nearest'});
+ q('#serial').textContent=String(idx+1).padStart(2,'0');ink(idx);
+}
+new MutationObserver(switchPage).observe(q('#title'),{childList:true,characterData:true,subtree:true});switchPage();
+q('#viewMenu').onclick=()=>q('#views').hidden=!q('#views').hidden;
+document.addEventListener('click',e=>{if(!e.target.closest('.camera'))q('#views').hidden=true});
+q('#more').addEventListener('toggle',()=>{if(q('#more').open)q('#more').scrollIntoView({block:'nearest'});else q('#inspector').scrollTop=0});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')q('#views').hidden=true});
+})();</script>
+</body></html>
