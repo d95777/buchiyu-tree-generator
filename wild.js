@@ -1,3 +1,5 @@
+import {boughTree} from './boughs.js';
+import {boughMaterials} from './bough-materials.js';
 import {sculptedTree} from './sculpted.js';
 import {sculptedMaterials} from './sculpted-materials.js';
 import * as T from 'three';
@@ -19,8 +21,10 @@ export const additions=[
  ({name,family,id,season,evergreen,base:{seed,height,girth:1,width,density,arms,forks,lean}}));
 
 // 透明枝片从根部向外绘制，叶片、花瓣和花蕊都不依赖外部素材。
+const boughIds=new Set(['coast','snow','plum']);
 const sculptedIds=new Set(['cliff','peach','banyan']);
 export function wildMaterials(id,season){
+ if(boughIds.has(id))return boughMaterials(id,season);
  if(sculptedIds.has(id))return sculptedMaterials(id,season);
  const pine=['cliff','coast','snow'].includes(id),snow=id==='snow',sweet=id==='osmanthus';
  const bloom=(id==='peach'||id==='plum')&&season===0;
@@ -93,6 +97,7 @@ const V=(x,y,z)=>new T.Vector3(x,y,z),D=a=>V(Math.cos(a),0,Math.sin(a)),Y=V(0,1,
 const add=(o,d,l,h=0)=>o.clone().addScaledVector(d,l).addScaledVector(Y,h);
 const step=2.39996323;
 export function wildTree(p,s,season){
+ if(boughIds.has(s.id))return boughTree(s,p);
  if(sculptedIds.has(s.id))return sculptedTree(s,p);
  const {id}=s,coast=id==='coast',snow=id==='snow',pine=coast||snow||id==='cliff';
  const old=id==='banyan',plum=id==='plum',peach=id==='peach',sweet=id==='osmanthus';
