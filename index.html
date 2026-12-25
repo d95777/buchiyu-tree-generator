@@ -21,7 +21,7 @@
 <div class="mountains" aria-hidden="true"><svg id="hills" preserveAspectRatio="none" viewBox="0 0 1600 400"></svg></div>
 <div id="view"></div><canvas id="weather" hidden></canvas>
 <div class="specimen">
-  <div class="number"><span>图鉴</span><b id="serial">01</b><i></i><span>共 08 种</span></div>
+  <div class="number"><span>图鉴</span><b id="serial">01</b><i></i><span>共 16 种</span></div>
   <div class="identity"><h1 id="title">山门迎客松</h1><button id="fav" data-icon="star" title="收藏此树种"></button><small>松科　/　松属　·　常绿针叶树</small></div>
   <div class="detail"><svg viewBox="0 0 270 126" id="sketch" aria-hidden="true"></svg></div>
   <div class="seasonTitle">四季观察<i></i></div>
@@ -54,6 +54,7 @@
 <section id="library">
  <div class="libTitle"><h2><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3q6-2 12 2 6-4 12-2v17q-6-2-12 2-6-4-12-2zM14 5v17"/><path d="M6 7l4 1m-4 3 4 1m8-4 4-1m-4 5 4-1"/></svg>树种目录</h2>
  <span id="total" hidden></span><i></i><div class="sub"><div hidden><button id="tiles"></button><button id="list"></button></div></div>
+ <button id="previousTrees" aria-label="上一组树木">‹</button><button id="nextTrees" aria-label="下一组树木">›</button>
  <button id="favFilter" data-icon="star" title="只看收藏"></button><label data-icon="search"><input id="search" type="search" placeholder="查找树种" aria-label="查找树种"></label>
  <button id="foldLeft" title="收起树种目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 9 7 7 7-7"/></svg></button></div>
  <div id="presets"></div>
@@ -86,8 +87,9 @@ for(let k=0;k<5;k++){
  hills+='<polygon points="-4,401 '+pts+'1606,401" fill="'+(k<2?'var(--mist)':'var(--land)')+'" opacity="'+(.115+.02*k)+'"/>';
 }
 q('#hills').innerHTML=hills;
-const titles=['山门迎客松','樱花','红枫','云杉','垂柳','白桦','银杏','橡树'];
+const titles=Array.from(document.querySelectorAll('#presets .card'),b=>b.textContent);
 function ink(i){
+ i=[0,1,2,3,4,5,6,7,0,0,3,5,5,1,5,1][i]??0;
  let parts='<g fill="none" stroke-linecap="round" stroke-linejoin="round">';
  const path=(d,w=1,c='#536240',o=1,fill='none')=>parts+='<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'" fill="'+fill+'"/>';
  const twig=(x,y,u,v,w=2)=>{const d='M'+x+' '+y+' Q'+((x+u)/2)+' '+((y+v)/2+3)+' '+u+' '+v;

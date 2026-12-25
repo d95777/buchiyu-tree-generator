@@ -1,3 +1,4 @@
+import {wildMaterials} from './wild.js';
 import {ginkgoMaterials} from './ginkgo.js';
 import {springMaterials} from './flowers.js';
 import {naturalTree,exportNatural,genLicense} from './natural.js';
@@ -73,6 +74,7 @@ let p={...defaults},anchor={...p},tier=0,mode=0,data,tree,species=0,season=1,sty
 const bare=()=>season===3&&!library[species].evergreen;
 function materials(index,time,look){
   const id=library[index].id,real=look===0;
+  if(index>=8)return wildMaterials(id,time);
   if(!real&&id==='ginkgo')return ginkgoMaterials(time);
   if(!real&&(id==='willow'||id==='cherry'))return springMaterials(id==='willow',time);
   if(!real&&groveIds.has(id))return groveMaterials(id,time);
@@ -101,7 +103,7 @@ controls.addEventListener('change',draw);
 controls.addEventListener('start',()=>$('#pov').selectedIndex=4);
 function fit(index=0){
   document.body.classList.remove('heightEdited');
-  const profile=style&&({0:[26,10],1:[19,8],2:[36,11],3:[36,11],4:[20,7],6:[4,6]})[species];
+  const profile=style&&({0:[26,10],1:[19,8],2:[36,11],3:[36,11],4:[20,7],6:[4,6],8:[18,8],9:[13,9],10:[34,9],11:[25,10],12:[19,8],13:[24,9],14:[30,9],15:[24,10]})[species];
   const box=new T.Box3().setFromObject(tree),size=box.getSize(new T.Vector3());
   const distance=Math.max(style&&(profile||groveIds.has(library[species].id))?size.y*2.72:p.height*(species?2.64:24/9),Math.max(size.x,size.z)*2.34/cam.aspect);
   const [azimuth,altitude]=profile||[species?36:68,species?11:24];
@@ -278,6 +280,19 @@ library.forEach((s,i)=>{
   };
   $('#presets').append(card);
 });
+const shelf=$('#presets');
+function page(direction){
+  shelf.scrollBy({left:direction*(shelf.clientWidth-96),behavior:'smooth'});
+}
+$('#previousTrees').onclick=()=>page(-1);
+$('#nextTrees').onclick=()=>page(1);
+function scrollState(){
+  $('#previousTrees').disabled=shelf.scrollLeft<1;
+  $('#nextTrees').disabled=shelf.scrollLeft+shelf.clientWidth>=shelf.scrollWidth-1;
+}
+shelf.addEventListener('scroll',scrollState);
+new ResizeObserver(scrollState).observe(shelf);
+new MutationObserver(scrollState).observe(shelf,{subtree:true,attributeFilter:['hidden']});
 $('#presets').insertAdjacentHTML('afterend','<p id="empty" hidden>暂无匹配的预设</p>');filter();
 // 缩略图用同一套几何与材质在内存里渲染，逐棵释放，不写入磁盘。
 function thumbnails(){
@@ -309,7 +324,7 @@ $('#file').onchange=async e=>{
     if(file.size>20000)throw Error();
     const s=JSON.parse(await file.text());
     const valid=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
-    if(s.version!==1||!valid(s.species,0,7)||!valid(s.season,0,3)||!valid(s.style,0,1)||!valid(s.tier,0,2))throw Error();
+    if(s.version!==1||!valid(s.species,0,library.length-1)||!valid(s.season,0,3)||!valid(s.style,0,1)||!valid(s.tier,0,2))throw Error();
     for(const obj of [s.p,s.anchor]){
       if(!valid(obj.seed,0,999999))throw Error();
       for(const [key,,min,max,step] of fields)if(!Number.isFinite(obj[key])||obj[key]<min||obj[key]>max||step===1&&!Number.isInteger(obj[key]))throw Error();

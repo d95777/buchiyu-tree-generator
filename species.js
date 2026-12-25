@@ -1,3 +1,4 @@
+import {additions,wildTree} from './wild.js';
 import {ginkgoTree} from './ginkgo.js';
 import {springTree} from './spring.js';
 import {woodland} from './woodland.js';
@@ -15,8 +16,10 @@ export const library=[
   ['银杏','银杏科　/　银杏属','ginkgo',2,{height:10,girth:1,width:.86,lean:1,arms:13,forks:4,seed:102}],
   ['橡树','壳斗科　/　栎属','oak',1,{height:8,girth:1.15,width:1.12,lean:3,arms:14,forks:5,seed:738}]
 ].map(([name,family,id,season,p])=>({name,family,id,season,base:{...defaults,...p},evergreen:['spruce','pine'].includes(id)}));
+library.push(...additions);
 export function buildTree(p,species,season=library[species].season){
   const s=library[species];
+  if(species>=8)return wildTree(p,s,season);
   if(s.id==='ginkgo')return ginkgoTree(p,s,season);
   if(s.id==='willow'||s.id==='cherry')return springTree(p,s.id==='willow');
   if(groveIds.has(s.id))return groveTree(p,s);
