@@ -1,5 +1,6 @@
 import {wildMaterials} from './wild.js';
 import {ginkgoMaterials} from './ginkgo.js';
+import {mapleMaterials} from './maple-materials.js';
 import {springMaterials} from './flowers.js';
 import {naturalTree,exportNatural,genLicense} from './natural.js';
 import {groveMaterials} from './grove-materials.js';
@@ -76,6 +77,7 @@ function materials(index,time,look){
   const id=library[index].id,real=look===0;
   if(index>=8)return wildMaterials(id,time);
   if(!real&&id==='ginkgo')return ginkgoMaterials(time);
+  if(!real&&id==='maple')return mapleMaterials(time);
   if(!real&&(id==='willow'||id==='cherry'))return springMaterials(id==='willow',time);
   if(!real&&groveIds.has(id))return groveMaterials(id,time);
   return groveMaterials(id,time,woodlandAtlas(id,time));
@@ -91,9 +93,14 @@ function saveStep(){
   undo.push(snapshot());if(undo.length>60)undo.shift();redo.length=0;historyUI();
 }
 function apply(state){
-  const heightOnly=state.species===species&&state.style===style&&state.tier===tier&&state.season===season&&state.p.height!==p.height&&Object.keys(p).every(k=>k==='height'||p[k]===state.p[k]);
+  const sameTree=state.species===species&&state.style===style&&state.season===season;
+  const tierOnly=sameTree&&state.tier!==tier&&Object.keys(p).every(k=>p[k]===state.p[k]);
+  const heightOnly=sameTree&&state.tier===tier&&state.p.height!==p.height&&Object.keys(p).every(k=>k==='height'||p[k]===state.p[k]);
   ({species,season,style,tier,p}=state);
-  anchor={...state.anchor||p};update();
+  anchor={...state.anchor||p};
+  // 撤销和重做单次精度切换时，同样保留当前取景和缩放。
+  if(tierOnly){update(false);return}
+  update();
   if(heightOnly)document.body.classList.add('heightEdited');else fit();
 }
 function step(src,dst){if(!src.length)return;dst.push(snapshot());apply(src.pop());historyUI()}
@@ -144,12 +151,25 @@ new ResizeObserver(()=>{
   if(!initialized||(!document.body.classList.contains('heightEdited')&&(cam.aspect<.8||$('#pov').selectedIndex===0))){fit();initialized=true}else draw();
 }).observe(view);
 function dispose(group){group.children.forEach(m=>m.geometry.dispose())}
+const triangleCount=$('#count');
+let countFlash;
+function showCount(count){
+  const value=count.toLocaleString('zh-CN'),prev=triangleCount.textContent;
+  if(value===prev)return;
+  triangleCount.textContent=value;
+  if(!prev||document.body.classList.contains('clean'))return;
+  countFlash?.cancel();
+  countFlash=triangleCount.animate([
+    {color:'var(--flash-ink)',backgroundColor:'var(--flash-fill)',boxShadow:'0 0 0 4px var(--flash-fill)',offset:0},
+    {color:'var(--flash-ink)',backgroundColor:'var(--flash-fill)',boxShadow:'0 0 0 4px var(--flash-fill)',offset:.38},
+    {backgroundColor:'transparent',boxShadow:'0 0 0 4px transparent'}
+  ],{duration:850,easing:'ease-out'});
+}
 function display(){
   tree.children.forEach((m,i)=>{m.visible=!i||mode!==1&&!bare();m.material=mode===2?wire:mats[i]});
   const count=tree.children.reduce((sum,m)=>sum+(m.visible?m.geometry.index.count/3:0),0);
-  $('#count').textContent=count.toLocaleString('zh-CN');$('#meters').textContent=p.height.toFixed(1)+' m';
-  $('#quality').textContent=['高模','中模','低模'][tier];
-  $('#cards').parentNode.lastChild.textContent=style&&library[species].id!=='ginkgo'?' 枝片':' 叶片';
+  showCount(count);$('#meters').textContent=p.height.toFixed(1)+' m';
+  $('#cards').parentNode.lastChild.textContent=style&&!['ginkgo','maple'].includes(library[species].id)?' 枝片':' 叶片';
   $('#cards').textContent=(tree.children[1].visible?natural?tree.stats.leaves:(tree.children[1].geometry.userData.cards??tree.children[1].geometry.index.count/3/(species===0?[8,4,2][tier]:tier?2:4)):0).toLocaleString('zh-CN');
   floor.visible=mode!==2&&$('#shadow').classList.contains('active');
   grid.visible=$('#grid').classList.contains('active');draw();
@@ -190,6 +210,7 @@ function update(rebuild=true){
   $('#title').textContent=library[species].name;
   $('.identity small').textContent=library[species].family+'　·　'+(library[species].evergreen?'常绿':'落叶');
   active('#seasons',season);active('#level',tier);active('#styles',style);
+  [...$('#level').children].forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===tier)));
   active('#presets',species);$('#fav').classList.toggle('active',favorites.has(species));
   $('#density').disabled=bare();$('#density').closest('label').hidden=bare();
   display();
@@ -231,6 +252,11 @@ $('#fit').onclick=view.ondblclick=()=>fit();
 $('#clean').onclick=()=>document.body.classList.toggle('clean');
 window.onkeydown=e=>{
   if(e.key==='Escape')document.body.classList.remove('clean');
+  const digit=/^Numpad[123]$/.test(e.code)?e.code.slice(-1):e.key;
+  if(!e.defaultPrevented&&!e.repeat&&!e.isComposing&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&
+     /^[123]$/.test(digit)&&!e.target.isContentEditable&&!e.target.matches?.('input:not([type=range]),textarea,select')){
+    e.preventDefault();$('#level').children[Number(digit)-1].click();return;
+  }
   if(e.target.tagName!=='INPUT'&&e.ctrlKey&&['z','y'].includes(e.key.toLowerCase())){
     e.preventDefault();$(e.key.toLowerCase()==='z'&&!e.shiftKey?'#undo':'#redo').click();
   }

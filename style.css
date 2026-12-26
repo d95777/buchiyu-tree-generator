@@ -43,8 +43,11 @@ h1{font-family:var(--serif);font-weight:500;font-size:clamp(37px,3.12vw,66px);le
 #seasons svg{width:clamp(36px,2.86vw,58px);height:auto;padding:6px;background:#fffefa8f;border:1px solid #c7cbb9aa;border-radius:50%}
 #seasons .active{color:#1b513a;font-weight:bold}#seasons .active svg{border:1px solid #577557;outline:1px solid #577557;outline-offset:3px;background:#fffff9}
 #fall{margin-top:10px;border:1px solid var(--edge);border-radius:20px;font-size:12px}#fall.active{background:#fff9}
-.stats{position:absolute;bottom:5.3%;left:var(--pad);gap:clamp(15px,1.6vw,33px);font-size:12px;color:#465645;pointer-events:none}
-.stats span{display:grid;gap:4px}.stats b{font:22px Georgia,serif;color:#274331}
+.precision{position:absolute;left:var(--pad);bottom:5%;width:clamp(213px,16.6vw,268px);pointer-events:none;--flash-ink:#174932;--flash-fill:#b9d9be}
+[data-theme="dark"] .precision{--flash-ink:#ffde9d;--flash-fill:#513e22}
+.stats{font-size:12px;color:#465645;justify-content:space-between;margin-top:14px}
+.stats span{display:grid;gap:4px}.stats b{font:clamp(18px,1.38vw,22px) Georgia,serif;color:#274331;white-space:nowrap;font-variant-numeric:tabular-nums}
+#count{border-radius:4px;width:max-content}
 .camera{position:absolute;bottom:4%;left:48.7%;transform:translateX(-50%);gap:6px}
 .camera>button,.libTitle>button,.rowtools button{width:35px;height:35px;padding:0;border-radius:50%}
 .camera>button{border:1px solid #64705238;background:#fffff8bb;color:#425a48}
@@ -61,7 +64,11 @@ h2{font:500 20px var(--serif);letter-spacing:.09em}.panelHead{justify-content:sp
 .row input::-moz-range-thumb{border-radius:50%;background:#41684f;border:2px solid white}
 details{margin-top:20px;color:var(--dim);font-size:13px}summary{list-style:none}summary:after{content:"﹀";margin-left:8px;font-size:12px}details[open] summary:after{content:"︿"}
 .seed{justify-content:space-between;margin:20px 0}.seed input{background:#f1f1e8;border:1px solid var(--edge);padding:7px;width:96px;text-align:center;border-radius:6px}
-#level{background:#efefe6;padding:4px;margin-top:10px;border-radius:10px}#level button{flex:1;height:32px;padding:0 5px}#level .active{color:var(--pine);background:white}
+#level{background:#f5f4e9de;border:1px solid var(--edge);padding:3px;border-radius:12px;gap:2px;pointer-events:auto}
+#level button{flex:1;height:32px;padding:0 3px;gap:6px;color:var(--dim);font-size:13px}
+#level button:hover{color:var(--ink)}
+#level button.active{color:var(--pine);background:#fffef9;box-shadow:0 1px 4px #3428101c;font-weight:600}
+#level kbd{font:11px/15px Arial,sans-serif;min-width:15px;border:1px solid currentColor;border-radius:4px;opacity:.65}
 .actions{margin-top:20px;gap:9px;padding-top:18px;border-top:1px solid var(--edge)}#dice{flex:1;color:#fffdf6;background:#315d48;border-radius:23px;font-weight:500}#dice:hover{background:#193e2d}#reset{font-size:13px;padding:0 7px;color:#637361}
 #library{height:var(--shelf);flex:none;background:#fcfbf5;border-top:1px solid #dfdfcf;padding:0 var(--pad) 14px;display:flex;flex-direction:column}
 .libTitle{height:clamp(46px,5.7vh,64px);flex:none;gap:7px}
@@ -89,7 +96,7 @@ details{margin-top:20px;color:var(--dim);font-size:13px}summary{list-style:none}
 @media(max-width:1160px){:root{--pad:24px;--side:242px}.brand span{font-size:16px}.tools button:not(.solid){padding:0 8px}.tools span{display:none}#styles button{padding:0 16px}.card{min-width:94px}#inspector{padding:16px}.specimen{width:211px}h1{font-size:35px}#seasons{gap:0}#view{left:20%;right:23%}.camera{left:47%}}
 @media(max-width:900px){:root{--side:282px;--pad:16px}.brand span,.tools span,.stats,.detail{display:none}.brand{font-size:18px;gap:5px}#library{position:absolute;bottom:0;left:0;right:0;z-index:4;box-shadow:0 -5px 30px #172c1b15}.camera{bottom:14px}#view,.noRight #view{inset:10% 0 7%;mask:none}.specimen{top:16px;width:auto}.number{display:none}h1{font-size:29px}.identity{margin-top:0;max-width:205px;gap:3px}.seasonTitle{display:none}#seasons{position:fixed;right:14px;top:calc(var(--bar) + 9px);margin:0}#seasons button{padding:5px;gap:4px;font-size:12px}#showRight{top:90px;right:14px}#showLeft{bottom:13px}.camera{left:23px;transform:none}.pop{left:0;transform:none}.tools .solid{padding:0 14px;margin-left:0}.noRight #view{right:0}.clean #view{inset:0}#fall{position:fixed;top:calc(var(--bar) + 90px);left:12px}}
 @media(max-width:610px){:root{--bar:62px}.brand .mark{width:28px}.brand{font-size:16px}#styles{top:148px;left:14px;transform:none}#styles button{height:28px;padding:0 15px;font-size:12px}#styles svg{display:none}.tools{gap:0}.tools button:not(.solid){padding:0;width:33px}.tools .solid{font-size:12px}#seasons svg{width:29px;padding:4px}.identity small{font-size:11px}.camera>button{width:30px;height:30px}.camera{gap:3px;left:13px}.noLeft #showLeft{font-size:12px;right:12px}body:not(.noRight) #styles{display:none}#view,.noRight #view{inset:16% 0 9%}.clean #view{inset:0}.specimen h1{font-size:24px}}
-@media(max-height:680px) and (min-width:901px){.detail,.stats{display:none}.specimen{top:15%}.seasonTitle{margin-top:25px}}
+@media(max-height:680px) and (min-width:901px){.detail{display:none}.specimen{top:6%}.seasonTitle{margin-top:18px}}
 
 #view:has(+ #weather:not([hidden])){background:radial-gradient(ellipse at center,#a5bcc28a,transparent 69%)}
 #presets::-webkit-scrollbar{display:none}
@@ -146,4 +153,46 @@ details{margin-top:20px;color:var(--dim);font-size:13px}summary{list-style:none}
 body.heightEdited:not(.clean) .camera #fit{width:auto;padding:0 13px;border-radius:20px;background:var(--pine);color:var(--white);font-size:13px}
 body.heightEdited:not(.clean) .camera #fit:after{content:"完整取景"}
 @media(max-width:445px){body.heightEdited:not(.clean) #fit .icon{display:none}.camera{gap:3px}body.heightEdited:not(.clean) .camera #fit{padding:0 7px;font-size:12px}}
+
+/* 精度与统计共用一块区域，给四季、飘雪按钮预留空间。 */
+.clean .precision{display:none}
+@media(min-width:901px){
+  .specimen{bottom:calc(5% + 122px);display:flex;flex-direction:column;align-items:flex-start}
+  .specimen>:not(.detail){flex-shrink:0}
+  .detail{min-height:0}
+  #fall{height:30px;margin-top:5px}
+}
+@media(min-width:901px) and (max-height:915px){
+  .specimen{top:5.5%;bottom:calc(4% + 102px)}
+  .detail{margin:12px 0}
+  .precision{bottom:4%}
+  .stats{margin-top:10px}
+}
+@media(min-width:901px) and (max-height:610px){
+  .number,.seasonTitle{display:none}
+  .specimen{top:3%}
+  .identity{margin-top:0;gap:3px}
+  h1{font-size:30px}
+  #seasons svg{width:32px}
+}
+@media(max-width:900px){
+  .precision{left:var(--pad);bottom:63px;width:183px}
+  #level kbd{display:none}
+  .precision .stats{display:flex;margin-top:6px;font-size:12px}
+  .stats span{display:none}
+  .stats span:first-child{display:flex;gap:7px;align-items:baseline}
+  .stats b{font-size:17px}
+  .camera{left:var(--pad)}
+  body:not(.noLeft) .precision,body:not(.noRight) .precision{display:none}
+}
+@media(max-width:610px){
+  #fall{top:150px;left:138px;height:32px;margin:0;padding:0 9px;gap:4px}
+  .identity{max-width:calc(100vw - 190px)}
+}
+@media(max-width:375px){
+  .identity small{font-size:10px;letter-spacing:0}
+  .specimen h1{font-size:21px}
+  #fall{width:32px;font-size:0;gap:0;padding:0}
+  #seasons button{padding-inline:3px}
+}
 

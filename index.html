@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>不吃鱼 · 自然图鉴</title><link rel="icon" href="logo_dark.ico"><link rel="stylesheet" href="style.css"></head>
+<title>不吃鱼 · 自然图鉴</title><link rel="icon" href="logo_dark.ico"><link rel="stylesheet" href="style.css?v=c9212ef5c17c"></head>
 <body data-season="1">
 <header>
 <div class="brand"><svg class="mark" width="38" height="38" viewBox="218 225 831 813" aria-hidden="true">
@@ -31,9 +31,16 @@
     <button><svg viewBox="0 0 44 44"><path fill="#c7673d" d="m21 34-12-1 3-3-9-9 5-1-1-7 8 5 1-4 4 3 3-15 4 12 5-3-1 9 10-4-3 8 3 1-13 6 2 3z"/><path d="m19 41 5-27m-2 14 11-6m-11 5-9-5" stroke="#8d482a" stroke-width="1.4" fill="none"/></svg>秋</button>
     <button><svg viewBox="0 0 44 44"><g fill="none" stroke="#759daa" stroke-width="2.2" stroke-linecap="round"><path d="M22 22V4m-5 4 5 5 5-5" transform="rotate(0 22 22)"/><path d="M22 22V4m-5 4 5 5 5-5" transform="rotate(60 22 22)"/><path d="M22 22V4m-5 4 5 5 5-5" transform="rotate(120 22 22)"/><path d="M22 22V4m-5 4 5 5 5-5" transform="rotate(180 22 22)"/><path d="M22 22V4m-5 4 5 5 5-5" transform="rotate(240 22 22)"/><path d="M22 22V4m-5 4 5 5 5-5" transform="rotate(300 22 22)"/></g></svg>冬</button>
   </nav>
-  <button id="fall" class="active" hidden data-icon="snow">飘雪</button>
+  <button id="fall" class="active" hidden data-icon="snow" aria-label="飘雪">飘雪</button>
 </div>
-<div class="stats"><span><b id="count"></b> 三角面</span><span><b id="cards"></b> 枝片</span><span><b id="meters"></b> 树高</span><b id="quality" hidden></b></div>
+<div class="precision">
+ <nav id="level" aria-label="模型精度">
+  <button class="active" aria-pressed="true" aria-keyshortcuts="1" title="高模（1）">高模<kbd aria-hidden="true">1</kbd></button>
+  <button aria-pressed="false" aria-keyshortcuts="2" title="中模（2）">中模<kbd aria-hidden="true">2</kbd></button>
+  <button aria-pressed="false" aria-keyshortcuts="3" title="低模（3）">低模<kbd aria-hidden="true">3</kbd></button>
+ </nav>
+ <div class="stats"><span aria-live="polite" aria-atomic="true"><b id="count"></b> 三角面</span><span><b id="cards"></b> 枝片</span><span><b id="meters"></b> 树高</span></div>
+</div>
 <div class="camera">
  <button id="rotate" data-icon="spin" title="自动旋转"></button><button id="fit" data-icon="fit" title="完整取景，恢复默认视角"></button><button id="clean" data-icon="focus" title="纯净预览，按 Esc 退出"></button>
  <button id="viewMenu" title="视图选项"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
@@ -45,7 +52,7 @@
  <div class="panelHead"><h2>树形调节</h2><div class="rowtools"><button id="undo" title="撤销" data-icon="undo" disabled></button><button id="redo" title="重做" data-icon="redo" disabled></button><button title="收起调节面板" id="foldRight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m8 5 7 7-7 7"/></svg></button></div></div>
  <div id="sliders"></div>
  <details id="more"><summary>更多设置</summary><div id="extra"></div><label class="seed">随机种子<input type="number" id="seed" min="0" max="999999" value="1024"></label>
- <strong>模型精度</strong><nav id="level"><button class="active">高模</button><button>中模</button><button>低模</button></nav></details>
+ </details>
  <div class="actions"><button id="dice" data-icon="dice">随机变体</button><button data-icon="reset" id="reset" title="恢复预设">重置</button></div>
 </aside>
 <button id="showRight" data-icon="settings">树形调节</button>
@@ -60,7 +67,7 @@
  <div id="presets"></div>
 </section>
 <button id="showLeft" data-icon="library">树种目录</button>
-<script src="viewer.js?v=6bd3ff1cc6da"></script>
+<script src="viewer.js?v=20b68c0c7db3"></script>
 <script>(()=>{
 const q=s=>document.querySelector(s);
 function palette(theme,save=false){

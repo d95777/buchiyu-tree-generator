@@ -1,5 +1,6 @@
 import {additions,wildTree} from './wild.js';
-import {ginkgoTree} from './ginkgo.js';
+import {ginkgoLOD} from './ginkgo-lod.js';
+import {gardenMaple} from './garden-maple.js';
 import {springTree} from './spring.js';
 import {woodland} from './woodland.js';
 import {groveTree,groveIds} from './grove.js';
@@ -20,7 +21,8 @@ library.push(...additions);
 export function buildTree(p,species,season=library[species].season){
   const s=library[species];
   if(species>=8)return wildTree(p,s,season);
-  if(s.id==='ginkgo')return ginkgoTree(p,s,season);
+  if(s.id==='ginkgo')return ginkgoLOD(p,s,season);
+  if(s.id==='maple')return gardenMaple(s,p);
   if(s.id==='willow'||s.id==='cherry')return springTree(p,s.id==='willow');
   if(groveIds.has(s.id))return groveTree(p,s);
   return woodland(p,s);
